@@ -7,11 +7,19 @@ const router = useRouter()
 
 const props = defineProps({
   post: Object,
-  keyword: String  // 검색어 전달받기
+  keyword: String,  // 검색어 전달받기
+  page: Number,
+  from: String
 })
 
 const goDetail = () => {
-  router.push(`/posts/${props.post.id}`)
+  router.push({
+    path: `/posts/${props.post.id}`,
+    query: {
+      from: props.from,
+      page: props.page
+    }
+  })
 }
 
 // 제목 highlight 처리
@@ -24,8 +32,8 @@ const highlightedTitle = computed(() => {
 
 <template>
   <div :class="[
-    'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-4 hover:bg-blue-50 transition',
-    post.author ? 'bg-yellow-100' : ''
+    'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-sm bg-white dark:bg-gray-900 dark:hover:bg-blue-800',
+    post.author ? 'bg-yellow-100 dark:bg-yellow-900' : ''
   ]">
     <span class="text-center">{{ post.id }}</span>
 

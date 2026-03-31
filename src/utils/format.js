@@ -19,3 +19,11 @@ export const formatDate = (dateStr) => {
   }
   return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`
 }
+
+export const formatDateFull = (dateStr) => {
+  const date = new Date(dateStr)
+
+  const pad = (n) => String(n).padStart(2, '0')
+
+  return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`
+}

@@ -5,6 +5,7 @@ import LoginView from '@/views/LoginView.vue'
 import PostWriteView from '@/views/PostWriteView.vue'
 import PostEditView from '@/views/PostEditView.vue'
 import SignupView from '@/views/SignupView.vue'
+import MyPage from '@/views/MyPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,12 +21,12 @@ const router = createRouter({
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      component: () => import('@/views/AboutView.vue'),
     },
     {
       path: '/posts/:id',
       name: 'postDetail',
-      component: () => import('../views/PostDetailView.vue'),
+      component: () => import('@/views/PostDetailView.vue'),
       meta: { requiresAuth: true },
     },
     {
@@ -52,15 +53,40 @@ const router = createRouter({
       component: () => import('@/views/HotPostsView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/mypage',
+      name: 'mypage',
+      component: MyPage,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/admin',
+      component: () => import('@/views/AdminUserView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
+    },
   ],
+
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+    return { top: 0 }
+  },
 })
 
 router.beforeEach((to) => {
   const authStore = useAuthStore()
 
+  // 로그인 체크
   if (to.meta.requiresAuth && !authStore.isLogin) {
     alert('로그인이 필요합니다.')
     return '/login'
+  }
+
+  // 관리자 체크
+  if (to.meta.requiresAdmin && !authStore.isAdmin) {
+    alert('관리자만 접근 가능합니다')
+    return '/'
   }
   return true
 })

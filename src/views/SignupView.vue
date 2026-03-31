@@ -57,12 +57,14 @@ const signup = async () => {
   <div class="flex flex-col items-center gap-3">
     <h1 class="text-3xl font-bold py-3">회원가입</h1>
 
-    <input v-model="email" placeholder="이메일을 입력해주세요" class="border px-3 py-2 rounded w-80">
-    <input v-model="password" type="password" placeholder="비밀번호를 입력해주세요" class="border px-3 py-2 rounded w-80">
+    <input v-model="email" placeholder="이메일을 입력해주세요" class="border px-3 py-2 rounded w-80 dark:text-black">
+    <input v-model="password" type="password" placeholder="비밀번호를 입력해주세요"
+      class="border px-3 py-2 rounded w-80 dark:text-black">
     <input v-model="passwordConfirm" type="password" placeholder="비밀번호를 한 번 더 입력해주세요"
-      class="border px-3 py-2 rounded w-80">
-    <input v-model="nickname" placeholder="닉네임을 입력해주세요" class="border px-3 py-2 rounded w-80">
+      class="border px-3 py-2 rounded w-80 dark:text-black">
+    <input v-model="nickname" placeholder="닉네임을 입력해주세요" class="border px-3 py-2 rounded w-80 dark:text-black">
 
-    <button @click="signup" class="border px-4 py-3 rounded w-80 hover:bg-gray-100 font-semibold">회원가입</button>
+    <button @click="signup"
+      class="border px-4 py-3 rounded w-80 hover:bg-gray-100 font-semibold dark:hover:bg-gray-600">회원가입</button>
   </div>
 </template>

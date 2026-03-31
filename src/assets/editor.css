@@ -1,0 +1,89 @@
+.ProseMirror {
+  padding: 12px;
+  outline: none;
+  line-height: 1.6;
+}
+.editor .ProseMirror {
+  min-height: 350px;
+}
+.viewer .ProseMirror {
+  min-height: auto;
+}
+.viewer .ProseMirror-trailingBreak {
+  /* display: none; */
+}
+
+/* heading */
+.ProseMirror h1 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.ProseMirror h2 {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* list */
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 20px;
+}
+
+/* image */
+.ProseMirror img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* drag */
+.ProseMirror.dragover {
+  border: 2px dashed #4f46e5;
+}
+
+/* code */
+code {
+  font-family: 'Courier New', monospace;
+}
+pre {
+  position: relative;
+  background: #1e1e1e;
+  color: #dcdcdc;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+/* code header */
+.code-header {
+  padding: 10px 0;
+  background: #0d1117;
+}
+
+/* 복사 버튼 */
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  color: #ccc;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.copy-btn:hover {
+  color: #fff;
+}
+
+/* 코드 영역 */
+pre code {
+  display: block;
+  padding: 12px;
+}

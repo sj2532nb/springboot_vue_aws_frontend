@@ -54,37 +54,33 @@ watch(() => route.query, () => {
 <template>
   <div>
 
-    <h1 class="p-4 text-3xl text-green-600 font-bold">인기글</h1>
+    <h1 class="p-4 text-3xl text-green-600 font-bold dark:text-green-700">인기글</h1>
 
     <div class="mx-4">
       <!-- 게시판 헤더 -->
       <PostHeader />
 
       <!-- 글 목록 -->
-      <PostItem v-for="post in posts" :key="post.id" :post="post" />
+      <PostItem v-for="post in posts" :key="post.id" :post="post" :page="page" :from="'hot'" />
     </div>
 
     <!-- 페이지 버튼 -->
     <div v-if="totalPages > 1" class="mt-4 text-center">
-      <button class="mx-1 px-2 py-1 hover:bg-gray-100" v-if="startPage > 0"
+      <button class="mx-1 px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600" v-if="startPage > 0"
         @click="changePage(startPage - 1)">이전</button>
 
       <button v-for="p in endPage - startPage" :key="p" @click="changePage(startPage + p - 1)"
         :disabled="page === startPage + p - 1"
-        :class="['mx-1 px-2 py-1', page === startPage + p - 1 ? 'border-b border-red-600 text-red-600 font-bold cursor-default' : 'hover:bg-gray-100 cursor-pointer']">{{
+        :class="['mx-1 px-2 py-1', page === startPage + p - 1 ? 'border-b border-red-600 text-red-600 font-bold cursor-default' : 'hover:bg-gray-100 cursor-pointer dark:hover:bg-gray-600']">{{
           startPage + p
         }}</button>
 
-      <button class="mx-1 px-2 py-1 hover:bg-gray-100" v-if="endPage < totalPages"
+      <button class="mx-1 px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600" v-if="endPage < totalPages"
         @click="changePage(endPage)">다음</button>
     </div>
 
     <!-- 글쓰기 버튼 -->
-    <div class="flex items-center justify-between p-4">
-      <div class="flex items-center gap-2">
-        <button @click="$router.push('/')" class="border px-2 py-1 rounded bg-white hover:bg-gray-50">전체글</button>
-        <router-link to="/posts/hot" class="border px-2 py-1 rounded">인기글</router-link>
-      </div>
+    <div class="flex items-center justify-end p-4">
       <router-link to="/posts/write" class="border px-2 py-1 rounded">
         <button>글쓰기</button>
       </router-link>

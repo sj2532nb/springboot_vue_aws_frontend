@@ -5,6 +5,9 @@ export const useAuthStore = defineStore('auth', {
     isLogin: !!localStorage.getItem('accessToken'),
     user: JSON.parse(localStorage.getItem('user') || 'null'),
   }),
+  getters: {
+    isAdmin: (state) => state.user?.role === 'ADMIN',
+  },
   actions: {
     login(token, user) {
       if (!token || !user) return
