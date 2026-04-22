@@ -5,7 +5,8 @@ import AppFooter from '@/components/AppFooter.vue';
 </script>
 
 <template>
-  <div class="border my-8 shadow-2xl bg-white dark:bg-gray-900 rounded dark:border-gray-700 dark:text-gray-100">
+  <div
+    class="border my-8 shadow-2xl bg-white dark:bg-gray-900 rounded font-cookierun dark:border-gray-700 dark:text-gray-100">
     <AppHeader />
     <main>
       <RouterView />

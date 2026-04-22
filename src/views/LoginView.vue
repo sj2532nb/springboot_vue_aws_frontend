@@ -31,7 +31,7 @@ const login = async () => {
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-3">
+  <div class="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-100">
     <h1 class="text-3xl font-bold py-3">로그인</h1>
     <input v-model="email" placeholder="email을 입력해주세요" class="border px-3 py-2 rounded w-80 dark:text-black" />
     <input v-model="password" placeholder="password를 입력해주세요" type="password"

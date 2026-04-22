@@ -54,7 +54,7 @@ onMounted(fetchUsers)
 </script>
 
 <template>
-  <div class="max-w-4xl mx-auto p-4">
+  <div class="max-w-4xl mx-auto p-4 text-gray-500">
     <h2 class="text-xl font-bold mb-4">👑 관리자 - 유저 목록</h2>
 
     <!-- 유저 테이블 -->

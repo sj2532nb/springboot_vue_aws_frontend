@@ -54,7 +54,7 @@ const signup = async () => {
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-3">
+  <div class="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-100">
     <h1 class="text-3xl font-bold py-3">회원가입</h1>
 
     <input v-model="email" placeholder="이메일을 입력해주세요" class="border px-3 py-2 rounded w-80 dark:text-black">

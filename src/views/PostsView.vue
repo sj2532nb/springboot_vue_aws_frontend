@@ -88,7 +88,7 @@ watch(() => route.query, () => {
 <template>
   <div>
 
-    <h1 class="p-4 text-3xl text-green-600 font-bold dark:text-green-700">전체보기</h1>
+    <h1 class="p-4 text-4xl text-green-600 font-bold dark:text-green-700">전체보기</h1>
 
     <div class="mx-4">
       <!-- 게시판 헤더 -->
@@ -99,7 +99,7 @@ watch(() => route.query, () => {
     </div>
 
     <!-- 페이징 -->
-    <div v-if="totalPages > 1" class="mt-4 text-center">
+    <div v-if="totalPages > 1" class="mt-4 text-center text-gray-500 dark:text-gray-100">
       <!-- << 버튼 -->
       <button v-if="startPage > 0" @click="prevGroup" class="px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-600">
         &lt;&lt;
@@ -140,7 +140,7 @@ watch(() => route.query, () => {
     </div>
 
     <!-- 검색 -->
-    <div class="flex items-center justify-center gap-1 mt-4">
+    <div class="flex items-center justify-center gap-1 mt-4 text-gray-500 dark:text-gray-100">
       <select v-model="type" class="border px-4 py-2 rounded focus:outline-none dark:bg-gray-800 cursor-pointer">
         <option value="all">전체</option>
         <option value="title">제목</option>

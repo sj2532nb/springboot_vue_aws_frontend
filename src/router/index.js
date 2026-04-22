@@ -79,13 +79,13 @@ router.beforeEach((to) => {
 
   // 로그인 체크
   if (to.meta.requiresAuth && !authStore.isLogin) {
-    alert('로그인이 필요합니다.')
+    alert('로그인 해주세요.')
     return '/login'
   }
 
   // 관리자 체크
   if (to.meta.requiresAdmin && !authStore.isAdmin) {
-    alert('관리자만 접근 가능합니다')
+    alert('관리자만 접근 가능합니다.')
     return '/'
   }
   return true

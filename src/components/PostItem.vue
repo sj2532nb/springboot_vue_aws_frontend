@@ -32,7 +32,7 @@ const highlightedTitle = computed(() => {
 
 <template>
   <div :class="[
-    'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-sm bg-white dark:bg-gray-900 dark:hover:bg-blue-800',
+    'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-sm bg-white text-gray-700 dark:bg-gray-900 dark:hover:bg-blue-800 dark:text-gray-100',
     post.author ? 'bg-yellow-100 dark:bg-yellow-900' : ''
   ]">
     <span class="text-center">{{ post.id }}</span>
@@ -41,12 +41,12 @@ const highlightedTitle = computed(() => {
       <span v-if="post.likeCount >= 10">⭐</span>
       <span @click="goDetail" class="truncate max-w-[400px] cursor-pointer hover:underline"
         v-html="highlightedTitle"></span>
-      <span v-if="post.commentCount > 0" class="text-sm text-gray-500 font-medium">[{{ post.commentCount }}]</span>
+      <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
     </div>
 
-    <span class="text-center truncate">{{ post.authorNickname }}</span>
-    <span class="text-center">{{ formatDate(post.createdAt) }}</span>
-    <span class="text-center">{{ post.viewCount }}</span>
-    <span class="text-center">{{ post.likeCount }}</span>
+    <span class="text-center text-gray-400 truncate">{{ post.authorNickname }}</span>
+    <span class="text-center text-gray-400">{{ formatDate(post.createdAt) }}</span>
+    <span class="text-center text-gray-400">{{ post.viewCount }}</span>
+    <span class="text-center text-gray-400">{{ post.likeCount }}</span>
   </div>
 </template>

@@ -70,19 +70,19 @@ watch(page, fetchMyPosts)
 
     <!-- 작성한 글 목록 -->
     <div v-for="(post, index) in myPosts" :key="post.id"
-      class="grid grid-cols-[50px_1fr_100px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition dark:bg-gray-900 dark:hover:bg-blue-800">
+      class="grid grid-cols-[50px_1fr_100px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:bg-gray-900 dark:hover:bg-blue-800 dark:text-gray-100">
       <span class="text-center">{{ totalElements - (page * size + index) }}</span>
 
       <div class="px-4 flex items-center gap-1">
         <span v-if="post.likeCount >= 10">⭐</span>
         <span @click="goDetail(post.id)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
         }}</span>
-        <span v-if="post.commentCount > 0" class="text-sm text-gray-500 font-medium">[{{ post.commentCount }}]</span>
+        <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
       </div>
 
-      <span class="text-center">{{ formatDateFull(post.createdAt) }}</span>
-      <span class="text-center">{{ post.viewCount }}</span>
-      <span class="text-center">{{ post.likeCount }}</span>
+      <span class="text-center text-gray-400">{{ formatDateFull(post.createdAt) }}</span>
+      <span class="text-center text-gray-400">{{ post.viewCount }}</span>
+      <span class="text-center text-gray-400">{{ post.likeCount }}</span>
     </div>
 
     <!-- 페이징 -->

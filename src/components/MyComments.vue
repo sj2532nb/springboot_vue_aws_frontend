@@ -68,13 +68,13 @@ watch(page, fetchMyComments)
 
     <!-- 작성 댓글 목록 -->
     <div v-for="(comment, index) in myComments" :key="comment.id"
-      class="grid grid-cols-[50px_1fr_100px] items-center border-b p-2 hover:bg-blue-50 transition dark:bg-gray-900 dark:hover:bg-blue-800">
+      class="grid grid-cols-[50px_1fr_100px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:bg-gray-900 dark:hover:bg-blue-800 dark:text-gray-100">
       <span class="text-center">{{ totalElements - (page * size + index) }}</span>
       <div class="px-4 truncate max-w-[400px]">
         <span @click="goDetail(comment.postId)" class="cursor-pointer hover:underline">{{
           comment.content }}</span>
       </div>
-      <span class="text-center">{{ formatDateFull(comment.createdAt) }}</span>
+      <span class="text-center text-gray-400">{{ formatDateFull(comment.createdAt) }}</span>
     </div>
 
     <!-- 페이징 -->

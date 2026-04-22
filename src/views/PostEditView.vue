@@ -208,14 +208,14 @@ const submit = async () => {
     })
     router.push(`/posts/${route.params.id}`)
   } catch {
-    alert('수정 실패')
+    alert('수정할 수 없습니다')
   }
 }
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-3">
-    <h2 class="text-3xl font-bold py-3">게시글 수정</h2>
+  <div class="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-100">
+    <h2 class="text-3xl font-bold py-3"><!-- 게시글 수정 --></h2>
 
     <input v-model="title" placeholder="제목을 입력해주세요"
       class="border px-3 py-2 rounded w-[700px] focus:outline-gray-300 dark:bg-gray-900">

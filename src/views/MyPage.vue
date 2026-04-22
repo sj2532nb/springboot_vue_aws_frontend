@@ -8,7 +8,7 @@ const selectedTab = ref('info');
 </script>
 
 <template>
-  <div class="p-4">
+  <div class="p-4 text-gray-500">
 
     <!-- 탭 버튼 -->
     <div class="border-b flex items-center justify-center gap-0.5 mb-4">

@@ -31,7 +31,7 @@ const toggleDark = () => {
   <footer class="mt-8 pb-24 pt-8 pl-4 bg-green-100 flex items-center justify-between">
     <div class="flex items-center gap-2">
       <button @click="$router.push('/')"
-        class="border px-2 py-1 rounded bg-white hover:bg-gray-100 transition dark:text-black">전체글</button>
+        class="border px-2 py-1 rounded bg-white hover:bg-gray-100 transition text-gray-500 dark:text-black">전체글</button>
       <router-link to="/posts/hot" class="border px-2 py-1 rounded">인기글</router-link>
     </div>
     <button @click="toggleDark" class="mr-4">

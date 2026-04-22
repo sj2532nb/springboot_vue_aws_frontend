@@ -177,7 +177,7 @@ const submit = async () => {
     return
   }
 
-  if (!confirm('작성하시겠습니까?')) return
+  if (!confirm('등록하시겠습니까?')) return
 
   try {
     await createPost({
@@ -189,14 +189,14 @@ const submit = async () => {
     router.push('/')
   } catch (e) {
     console.error(e)
-    alert('게시글 작성 실패')
+    alert('등록할 수 없습니다')
   }
 }
 </script>
 
 <template>
-  <div class="flex flex-col items-center gap-3">
-    <h2 class="text-3xl font-bold py-3">게시글 작성</h2>
+  <div class="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-100">
+    <h2 class="text-3xl font-bold py-3"><!-- 게시글 작성 --></h2>
 
     <input v-model="title" placeholder="제목을 입력해주세요"
       class="border px-3 py-2 rounded w-[700px] focus:outline-gray-300 dark:bg-gray-900">
@@ -288,7 +288,7 @@ const submit = async () => {
 
     <div class="flex items-center">
       <button @click="submit"
-        class="border px-4 py-3 rounded w-[350px] hover:bg-gray-100 font-semibold transition dark:hover:bg-gray-600">작성</button>
+        class="border px-4 py-3 rounded w-[350px] hover:bg-gray-100 font-semibold transition dark:hover:bg-gray-600">등록</button>
       <button @click="router.back()"
         class="border px-4 py-3 rounded w-[350px] hover:bg-gray-100 font-semibold transition dark:hover:bg-gray-600">취소</button>
     </div>

@@ -227,7 +227,7 @@ watch(() => route.params.id, () => {
 
 <template>
   <!-- 본문 -->
-  <div v-if="post" class="p-2">
+  <div v-if="post" class="p-2 text-gray-500 dark:text-gray-100">
     <!-- 제목 -->
     <h2 class="border-b border-gray-900 px-4 py-1 font-bold text-xl">{{ post.title }}</h2>
 
@@ -288,7 +288,7 @@ watch(() => route.params.id, () => {
     <CommentList :postId="post.id" :commentCount="post.commentCount" @refresh-post="loadPost" />
   </div>
 
-  <div class="mt-6 border-t">
+  <div class="mt-6 border-t text-gray-500 dark:text-gray-100">
     <div class="flex items-center justify-between p-2">
       <h3 class="text-md font-bold">이전 글</h3>
       <button @click="goToList"
@@ -300,7 +300,7 @@ watch(() => route.params.id, () => {
 
     <!-- 이전 글 목록 -->
     <div v-for="post in previousPosts" :key="post.id" :class="[
-      'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition dark:hover:bg-blue-800',
+      'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:hover:bg-blue-800 dark:text-gray-100',
       post.author ? 'bg-yellow-100 dark:bg-yellow-900' : ''
     ]">
       <span class="text-center">{{ post.id }}</span>
@@ -308,13 +308,13 @@ watch(() => route.params.id, () => {
       <div class="px-4 flex items-center gap-1">
         <span v-if="post.likeCount >= 10">⭐</span>
         <span @click="goDetail(post.id)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
-          }}</span>
-        <span v-if="post.commentCount > 0" class="text-sm text-gray-500 font-medium">[{{ post.commentCount }}]</span>
+        }}</span>
+        <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
       </div>
-      <span class="text-center truncate">{{ post.authorNickname }}</span>
-      <span class="text-center">{{ formatDate(post.createdAt) }}</span>
-      <span class="text-center">{{ post.viewCount }}</span>
-      <span class="text-center">{{ post.likeCount }}</span>
+      <span class="text-center text-gray-400 truncate">{{ post.authorNickname }}</span>
+      <span class="text-center text-gray-400">{{ formatDate(post.createdAt) }}</span>
+      <span class="text-center text-gray-400">{{ post.viewCount }}</span>
+      <span class="text-center text-gray-400">{{ post.likeCount }}</span>
     </div>
   </div>
 </template>
