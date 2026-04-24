@@ -6,6 +6,7 @@ import PostWriteView from '@/views/PostWriteView.vue'
 import PostEditView from '@/views/PostEditView.vue'
 import SignupView from '@/views/SignupView.vue'
 import MyPage from '@/views/MyPage.vue'
+import PrivateWriteView from '@/views/PrivateWriteView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -63,6 +64,16 @@ const router = createRouter({
       path: '/admin',
       component: () => import('@/views/AdminUserView.vue'),
       meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/private/write',
+      component: PrivateWriteView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/posts/private/:id',
+      component: () => import('@/views/PrivatePostDetailView.vue'),
+      meta: { requiresAuth: true },
     },
   ],
 

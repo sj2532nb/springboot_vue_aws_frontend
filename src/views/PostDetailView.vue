@@ -122,11 +122,13 @@ const canDelete = computed(() =>
 
 const goToList = () => {
   const from = route.query.from
-
-  router.push({
-    path: from === 'hot' ? '/posts/hot' : '/',
-    query: route.query
-  })
+  if (from === 'private') {
+    router.push({ path: '/mypage', query: { tab: 'private' } })
+  } else if (from === 'hot') {
+    router.push({ path: '/posts/hot', query: route.query })
+  } else {
+    router.push({ path: '/', query: route.query })
+  }
 }
 
 const previousPosts = ref([])
@@ -157,7 +159,7 @@ const liked = ref(false)
 
 const like = async () => {
   if (liked.value) {
-    alert('추천은 한 번만 할 수 있습니다.')
+    alert('추천은 한 번만 할 수 있습니다')
     return
   }
   try {
@@ -179,10 +181,11 @@ const remove = async () => {
   if (!confirm('삭제하시겠습니까?')) return
   try {
     await deletePost(route.params.id)
-    router.push('/')
+    const from = route.query.from
+    router.push(from === 'private' ? '/mypage?tab=private' : '/')
   }
   catch {
-    alert('작성자만 삭제할 수 있습니다.')
+    alert('작성자만 삭제할 수 있습니다')
   }
 }
 
@@ -192,6 +195,12 @@ const loadPost = async () => {
   try {
     const res = await axios.get(`/posts/${route.params.id}`)
     post.value = res.data
+
+    if (res.data.isPrivate) {
+      router.replace(`/posts/private/${route.params.id}?from=private`)
+      return
+    }
+
     liked.value = res.data.liked
 
     if (viewer.value) {
@@ -308,7 +317,7 @@ watch(() => route.params.id, () => {
       <div class="px-4 flex items-center gap-1">
         <span v-if="post.likeCount >= 10">⭐</span>
         <span @click="goDetail(post.id)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
-        }}</span>
+          }}</span>
         <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
       </div>
       <span class="text-center text-gray-400 truncate">{{ post.authorNickname }}</span>

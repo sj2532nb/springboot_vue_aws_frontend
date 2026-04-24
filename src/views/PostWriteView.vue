@@ -286,7 +286,7 @@ const submit = async () => {
       </div>
     </div>
 
-    <div class="flex items-center">
+    <div class="flex items-center py-3">
       <button @click="submit"
         class="border px-4 py-3 rounded w-[350px] hover:bg-gray-100 font-semibold transition dark:hover:bg-gray-600">등록</button>
       <button @click="router.back()"

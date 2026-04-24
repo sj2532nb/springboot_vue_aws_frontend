@@ -90,13 +90,15 @@ watch(() => route.query, () => {
 
     <h1 class="p-4 text-4xl text-green-600 font-bold dark:text-green-700">전체보기</h1>
 
-    <div class="mx-4">
+    <div v-if="posts.length > 0" class="mx-4">
       <!-- 게시판 헤더 -->
       <PostHeader />
 
       <!-- 글 목록 -->
       <PostItem v-for="post in posts" :key="post.id" :post="post" :keyword="keyword" :page="page" :from="'all'" />
     </div>
+
+    <div v-else class="text-center p-8 text-xl text-gray-500">작성된 글이 없습니다.</div>
 
     <!-- 페이징 -->
     <div v-if="totalPages > 1" class="mt-4 text-center text-gray-500 dark:text-gray-100">

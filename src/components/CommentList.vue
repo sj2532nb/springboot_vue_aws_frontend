@@ -15,12 +15,14 @@ const router = useRouter()
 
 const goToList = () => {
   const from = route.query.from
-  const page = Number(route.query.page) || 0
-
-  router.push({
-    path: from === 'hot' ? '/posts/hot' : '/',
-    query: { page }
-  })
+  const currentPage = Number(route.query.page) || 0
+  if (from === 'private') {
+    router.push({ path: '/mypage', query: { tab: 'private' } })
+  } else if (from === 'hot') {
+    router.push({ path: '/posts/hot', query: { page: currentPage } })
+  } else {
+    router.push({ path: '/', query: { page: currentPage } })
+  }
 }
 
 const activeReply = ref(null)

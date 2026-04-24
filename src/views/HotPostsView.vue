@@ -56,13 +56,15 @@ watch(() => route.query, () => {
 
     <h1 class="p-4 text-3xl text-green-600 font-bold dark:text-green-700">인기글</h1>
 
-    <div class="mx-4">
+    <div v-if="posts.length > 0" class="mx-4">
       <!-- 게시판 헤더 -->
       <PostHeader />
 
       <!-- 글 목록 -->
       <PostItem v-for="post in posts" :key="post.id" :post="post" :page="page" :from="'hot'" />
     </div>
+
+    <div v-else class="text-center p-8 text-xl text-gray-500">인기글이 없습니다.</div>
 
     <!-- 페이지 버튼 -->
     <div v-if="totalPages > 1" class="mt-4 text-center">

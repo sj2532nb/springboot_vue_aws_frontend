@@ -206,7 +206,12 @@ const submit = async () => {
       fileUrls: fileUrls.value,
       fileNames: fileNames.value
     })
-    router.push(`/posts/${route.params.id}`)
+    const from = route.query.from
+    if (from === 'private') {
+      router.push(`/posts/private/${route.params.id}`)
+    } else {
+      router.push(`/posts/${route.params.id}`)
+    }
   } catch {
     alert('수정할 수 없습니다')
   }
@@ -305,7 +310,7 @@ const submit = async () => {
       </div>
     </div>
 
-    <div class="flex items-center">
+    <div class="flex items-center py-3">
       <button @click="submit"
         class="border px-4 py-3 rounded w-[350px] hover:bg-gray-100 font-semibold transition dark:hover:bg-gray-600">수정</button>
       <button @click="router.back()"

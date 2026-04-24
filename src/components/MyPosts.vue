@@ -6,8 +6,12 @@ import { formatDateFull } from '@/utils/format';
 
 const router = useRouter()
 
-const goDetail = (id) => {
-  router.push(`/posts/${id}`)
+const goDetail = (post) => {
+  if (post.isPrivate) {
+    router.push(`/posts/private/${post.id}?from=private`)
+  } else {
+    router.push(`/posts/${post.id}`)
+  }
 }
 
 const myPosts = ref([])
@@ -69,21 +73,25 @@ watch(page, fetchMyPosts)
     </div>
 
     <!-- 작성한 글 목록 -->
-    <div v-for="(post, index) in myPosts" :key="post.id"
-      class="grid grid-cols-[50px_1fr_100px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:bg-gray-900 dark:hover:bg-blue-800 dark:text-gray-100">
-      <span class="text-center">{{ totalElements - (page * size + index) }}</span>
+    <div v-if="myPosts.length > 0">
+      <div v-for="(post, index) in myPosts" :key="post.id"
+        class="grid grid-cols-[50px_1fr_100px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:bg-gray-900 dark:hover:bg-blue-800 dark:text-gray-100">
+        <span class="text-center">{{ totalElements - (page * size + index) }}</span>
 
-      <div class="px-4 flex items-center gap-1">
-        <span v-if="post.likeCount >= 10">⭐</span>
-        <span @click="goDetail(post.id)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
-        }}</span>
-        <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
+        <div class="px-4 flex items-center gap-1">
+          <span v-if="post.likeCount >= 10">⭐</span>
+          <span @click="goDetail(post)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
+            }}</span>
+          <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
+        </div>
+
+        <span class="text-center text-gray-400">{{ formatDateFull(post.createdAt) }}</span>
+        <span class="text-center text-gray-400">{{ post.viewCount }}</span>
+        <span class="text-center text-gray-400">{{ post.likeCount }}</span>
       </div>
-
-      <span class="text-center text-gray-400">{{ formatDateFull(post.createdAt) }}</span>
-      <span class="text-center text-gray-400">{{ post.viewCount }}</span>
-      <span class="text-center text-gray-400">{{ post.likeCount }}</span>
     </div>
+
+    <div v-else class="text-center p-8 text-xl">작성한 글이 없습니다.</div>
 
     <!-- 페이징 -->
     <div class="mt-4 text-center flex justify-center items-center">
