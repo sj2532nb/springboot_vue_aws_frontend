@@ -285,11 +285,11 @@ watch(() => route.params.id, () => {
     </div>
 
     <!-- 수정, 삭제 -->
-    <div v-if="canDelete" class="flex items-center justify-end gap-2 border-b font-semibold py-2">
-      <router-link :to="`/posts/edit/${route.params.id}`" class="border py-1 px-2 rounded">
+    <div class="flex items-center justify-end gap-2 border-b font-semibold py-2">
+      <router-link :to="`/posts/edit/${route.params.id}`" class="border py-1 px-2 rounded" v-if="post.author">
         <button>수정</button>
       </router-link>
-      <button @click="remove"
+      <button v-if="canDelete" @click="remove"
         class="border py-1 px-2 rounded hover:bg-gray-100 transition dark:hover:bg-gray-600">삭제</button>
     </div>
 
@@ -308,22 +308,28 @@ watch(() => route.params.id, () => {
     <PostHeader />
 
     <!-- 이전 글 목록 -->
-    <div v-for="post in previousPosts" :key="post.id" :class="[
-      'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:hover:bg-blue-800 dark:text-gray-100',
-      post.author ? 'bg-yellow-100 dark:bg-yellow-900' : ''
-    ]">
-      <span class="text-center">{{ post.id }}</span>
+    <div v-if="previousPosts.length > 0">
+      <div v-for="post in previousPosts" :key="post.id" :class="[
+        'grid grid-cols-[40px_1fr_120px_60px_50px_40px] items-center border-b p-2 hover:bg-blue-50 transition text-gray-700 dark:hover:bg-blue-800 dark:text-gray-100',
+        post.author ? 'bg-yellow-100 dark:bg-yellow-900' : ''
+      ]">
+        <span class="text-center">{{ post.id }}</span>
 
-      <div class="px-4 flex items-center gap-1">
-        <span v-if="post.likeCount >= 10">⭐</span>
-        <span @click="goDetail(post.id)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
+        <div class="px-4 flex items-center gap-1">
+          <span v-if="post.likeCount >= 10">⭐</span>
+          <span @click="goDetail(post.id)" class="truncate max-w-[400px] cursor-pointer hover:underline">{{ post.title
           }}</span>
-        <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
+          <span v-if="post.commentCount > 0" class="text-sm text-gray-400">[{{ post.commentCount }}]</span>
+        </div>
+
+        <span class="text-center text-gray-400 truncate">{{ post.authorNickname }}</span>
+        <span class="text-center text-gray-400">{{ formatDate(post.createdAt) }}</span>
+        <span class="text-center text-gray-400">{{ post.viewCount }}</span>
+        <span class="text-center text-gray-400">{{ post.likeCount }}</span>
       </div>
-      <span class="text-center text-gray-400 truncate">{{ post.authorNickname }}</span>
-      <span class="text-center text-gray-400">{{ formatDate(post.createdAt) }}</span>
-      <span class="text-center text-gray-400">{{ post.viewCount }}</span>
-      <span class="text-center text-gray-400">{{ post.likeCount }}</span>
     </div>
+
+    <div v-else class="text-center p-8 text-xl">이전 글이 없습니다.</div>
+
   </div>
 </template>
