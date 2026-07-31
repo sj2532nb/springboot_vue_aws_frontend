@@ -7,6 +7,7 @@ import PostEditView from '@/views/PostEditView.vue'
 import SignupView from '@/views/SignupView.vue'
 import MyPage from '@/views/MyPage.vue'
 import PrivateWriteView from '@/views/PrivateWriteView.vue'
+import ForgotPasswordView from '@/views/ForgotPasswordView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -74,6 +75,10 @@ const router = createRouter({
       path: '/posts/private/:id',
       component: () => import('@/views/PrivatePostDetailView.vue'),
       meta: { requiresAuth: true },
+    },
+    {
+      path: '/forgot-password',
+      component: ForgotPasswordView,
     },
   ],
 

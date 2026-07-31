@@ -38,6 +38,8 @@ const login = async () => {
       class="border px-3 py-2 rounded w-80 dark:text-black" />
     <button @click="login"
       class="border px-4 py-3 rounded w-80 hover:bg-gray-100 font-semibold dark:hover:bg-gray-600">로그인</button>
+    <button @click="$router.push('/forgot-password')"
+      class="border px-4 py-3 rounded w-80 hover:bg-gray-100 font-semibold dark:hover:bg-gray-600">비밀번호 찾기</button>
     <button @click="$router.push('/signup')"
       class="border px-4 py-3 rounded w-80 hover:bg-gray-100 font-semibold dark:hover:bg-gray-600">회원가입</button>
   </div>
